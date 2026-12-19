@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macoffee — Keep Your Mac Awake | Free Menu Bar App</title>
+<meta name="description" content="Macoffee is a free, open-source macOS menu bar app that stops your Mac from sleeping. Timer up to 24 hours, display control and VPN keep-alive.">
+<meta name="author" content="Alex Benedek">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f7efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1512" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://macoffee.example/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Macoffee">
+<meta property="og:title" content="Macoffee — Keep Your Mac Awake from the Menu Bar">
+<meta property="og:description" content="Free, open-source macOS menu bar app that stops your Mac from sleeping. Timer up to 24 hours, display control and VPN keep-alive.">
+<meta property="og:url" content="https://macoffee.example/">
+<meta property="og:image" content="https://macoffee.example/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Macoffee app icon, a white coffee cup on a brown tile, with the words Keep your Mac awake from the menu bar">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Macoffee — Keep Your Mac Awake from the Menu Bar">
+<meta name="twitter:description" content="Free, open-source macOS menu bar app that stops your Mac from sleeping. Timer up to 24 hours, display control and VPN keep-alive.">
+<meta name="twitter:image" content="https://macoffee.example/assets/og.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://macoffee.example/#app",
+      "name": "Macoffee",
+      "description": "A free, open-source macOS menu bar app that keeps your Mac awake, with a timer up to 24 hours, display control and a VPN keep-alive.",
+      "url": "https://macoffee.example/",
+      "image": "https://macoffee.example/assets/icon-512.png",
+      "screenshot": "https://macoffee.example/assets/screenshot.png",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 12 or later",
+      "processorRequirements": "Apple silicon or Intel",
+      "softwareVersion": "1.0.0",
+      "fileSize": "660 KB",
+      "downloadUrl": "https://macoffee.example/downloads/Macoffee.dmg",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/alexbnk/MaCofee",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "Alex Benedek", "url": "https://github.com/alexbnk" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://macoffee.example/#site",
+      "name": "Macoffee",
+      "url": "https://macoffee.example/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I stop my Mac from going to sleep?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Install Macoffee, click the coffee cup in the menu bar and turn on Keep Mac Awake. Your Mac stays awake for the time you set on the slider, from 15 minutes to 24 hours, or until you switch it off." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Macoffee change my Mac's sleep settings?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Macoffee uses macOS power assertions, the same mechanism as the built-in caffeinate command. Nothing in System Settings is changed, so switching off, quitting or a crash all return your Mac to its normal sleep behaviour." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Macoffee keep my VPN connection from timing out?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Turn on Keep VPN alive and enter a URL or address inside the VPN. While Macoffee is switched on it pings the host and sends an HTTP GET request at the interval you choose, from every 10 seconds to every hour." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Macoffee keep a MacBook awake with the lid closed?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. macOS puts a MacBook to sleep when the lid closes, unless it is on power with an external display connected, and does not let apps override that." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Macoffee free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Macoffee is free and open source under the MIT license. It has no ads, no account and no tracking." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Macs does Macoffee run on?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Any Mac with macOS 12 Monterey or later. The download is a universal app for both Apple silicon and Intel Macs." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --bg: #fbf6f0; --surface: #ffffff; --ink: #2a1a10; --muted: #6b5a4e; --line: #e8dccf;
+  --accent: #8a4b22; --accent-ink: #ffffff; --note-bg: #fff4dc; --note-line: #e9c97a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1512; --surface: #261d18; --ink: #f4ebe2; --muted: #b9a797; --line: #3a2d25;
+    --accent: #e0a36f; --accent-ink: #1c1512; --note-bg: #33290f; --note-line: #7a6220;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+a { color: var(--accent); }
+a:focus-visible, .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+header.site { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--ink); text-decoration: none; }
+.brand img { border-radius: 8px; }
+nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: 15px; }
+nav a:hover { color: var(--ink); }
+.hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; padding: 48px 0 64px; }
+h1 { font-size: clamp(34px, 5.4vw, 54px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 18px; }
+h2 { font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 20px; }
+h3 { font-size: 19px; margin: 0 0 6px; }
+.lead { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+.button {
+  display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none;
+  font-weight: 650; font-size: 18px; padding: 14px 26px; border-radius: 12px;
+}
+.button:hover { filter: brightness(1.08); }
+.meta { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+.shot { background: #fff; border-radius: 16px; box-shadow: 0 18px 50px rgba(60, 30, 10, .22); border: 1px solid var(--line); overflow: hidden; max-width: 320px; margin: 0 auto; }
+.shot img { display: block; width: 100%; height: auto; }
+figure { margin: 0; }
+figcaption { text-align: center; color: var(--muted); font-size: 13px; margin-top: 12px; }
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; padding: 0; margin: 0; list-style: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+ol.steps { padding-left: 22px; max-width: 44em; }
+ol.steps li { margin-bottom: 10px; }
+.note { background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 12px; padding: 16px 20px; max-width: 46em; margin-top: 22px; }
+.note p { margin: 0 0 8px; } .note p:last-child { margin: 0; }
+code, kbd { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; overflow-wrap: anywhere; }
+ul.issues { padding-left: 22px; max-width: 46em; }
+ul.issues li { margin-bottom: 12px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; margin-bottom: 10px; max-width: 46em; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 10px 0 2px; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 24px; }
+  nav a:not(.keep) { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="#top" aria-label="Macoffee home">
+    <img src="assets/favicon.png" width="32" height="32" alt=""> Macoffee
+  </a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="#known-issues">Known issues</a>
+    <a href="#faq">FAQ</a>
+    <a class="keep" href="https://github.com/alexbnk/MaCofee" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div>
+    <h1>Keep your Mac awake, from the menu bar</h1>
+    <p class="lead">Macoffee is a small, free macOS app that stops your Mac from going to sleep. Flip one switch in the menu bar, pick how long, and it puts everything back to normal when the time is up.</p>
+    <a class="button" href="downloads/Macoffee.dmg" download>Download Macoffee for Mac</a>
+    <p class="meta">Version 1.0.0 · 660 KB · macOS 12 or later · Apple silicon and Intel · Free and open source</p>
+  </div>
+  <figure>
+    <div class="shot">
+      <img src="assets/screenshot.png" width="600" height="728" fetchpriority="high"
+           alt="The Macoffee menu: a Keep Mac Awake switch, a duration slider set to 2 hours 30 minutes, display options and a Keep VPN alive setting">
+    </div>
+    <figcaption>Everything lives in one menu bar panel.</figcaption>
+  </figure>
+</div>
+
+<section id="features" aria-labelledby="features-title">
+  <h2 id="features-title">What Macoffee does</h2>
+  <ul class="grid">
+    <li class="card">
+      <h3>Prevents sleep with one switch</h3>
+      <p>Click the coffee cup in the menu bar and turn it on. Right-click the cup to switch on or off without opening the menu.</p>
+    </li>
+    <li class="card">
+      <h3>Timer from 15 minutes to 24 hours</h3>
+      <p>Set the duration with a slider, or slide all the way right to stay awake until you turn it off. A countdown shows the time left.</p>
+    </li>
+    <li class="card">
+      <h3>Your choice for the displays</h3>
+      <p>Keep the screens on, let them sleep while the Mac keeps working, or turn them on once every 1 to 120 minutes.</p>
+    </li>
+    <li class="card">
+      <h3>Keeps your VPN alive</h3>
+      <p>Pings a host and sends an HTTP GET to a URL of your choice every 10 seconds to 1 hour, so an idle VPN does not disconnect.</p>
+    </li>
+    <li class="card">
+      <h3>Leaves your settings alone</h3>
+      <p>Macoffee changes nothing in System Settings. Switch it off or quit, and your Mac sleeps exactly as it did before.</p>
+    </li>
+    <li class="card">
+      <h3>Tiny, private and open</h3>
+      <p>A download under 1 MB with no account, no ads and no tracking. The source code is on GitHub under the MIT license.</p>
+    </li>
+  </ul>
+</section>
+
+<section id="how-it-works" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <p style="max-width:46em">Macoffee asks macOS to hold <em>power assertions</em>, the same mechanism behind Apple's built-in <code>caffeinate</code> command. While the switch is on, the system will not go into idle sleep. When you switch off, when the timer ends, or if the app quits for any reason, macOS releases the assertions by itself and normal sleep returns. You can see what Macoffee holds at any time by running <code>pmset -g assertions</code> in Terminal.</p>
+</section>
+
+<section id="install" aria-labelledby="install-title">
+  <h2 id="install-title">Download and install</h2>
+  <ol class="steps">
+    <li><a href="downloads/Macoffee.dmg" download>Download Macoffee.dmg</a> and open it.</li>
+    <li>Drag <strong>Macoffee</strong> onto the <strong>Applications</strong> folder.</li>
+    <li>Open Macoffee from Applications. A coffee cup appears in the menu bar.</li>
+    <li>Click the cup and turn on <strong>Keep Mac Awake</strong>.</li>
+  </ol>
+  <div class="note">
+    <p><strong>The first time you open it, macOS will block the app.</strong> Macoffee is not yet notarized by Apple, so macOS says it cannot verify the app.</p>
+    <p>To allow it: try to open Macoffee once, then go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>. You only do this once.</p>
+    <p>Or run this in Terminal: <code>xattr -dr com.apple.quarantine /Applications/Macoffee.app</code></p>
+  </div>
+  <p style="max-width:46em">To start Macoffee when you log in, add it under <strong>System Settings → General → Login Items</strong>.</p>
+</section>
+
+<section id="known-issues" aria-labelledby="issues-title">
+  <h2 id="issues-title">Known issues</h2>
+  <ul class="issues">
+    <li><strong>macOS blocks the first launch.</strong> The app is not notarized by Apple yet. See the steps under <a href="#install">Download and install</a>.</li>
+    <li><strong>A MacBook still sleeps when the lid is closed,</strong> unless it is on power with an external display connected. macOS does not let an app override this.</li>
+    <li><strong>Choosing Sleep yourself still works.</strong> Apple menu → Sleep, the power button and a low battery put the Mac to sleep even when Macoffee is on.</li>
+    <li><strong>VPN keep-alive only runs while Keep Mac Awake is on.</strong></li>
+    <li><strong>HTTPS addresses with a self-signed certificate show “no HTTP reply”.</strong> The request still travels through the VPN, so the connection is kept alive.</li>
+    <li><strong>Keep-alive ping is IPv4 only.</strong> An IPv6-only host shows “no ping reply”; the HTTP request still works.</li>
+    <li><strong>macOS may ask for local network access</strong> the first time the keep-alive contacts a private address. Allow it, or the checks will fail.</li>
+    <li><strong>“Turn displays on every…” can keep the displays on all the time</strong> if the interval is shorter than your display sleep time in System Settings.</li>
+    <li><strong>The shortest duration is 15 minutes.</strong></li>
+    <li><strong>No “open at login” switch in the app yet.</strong> Add it by hand under Login Items.</li>
+    <li><strong>The Intel version has not been tested on an Intel Mac.</strong></li>
+  </ul>
+  <p>Found something else? <a href="https://github.com/alexbnk/MaCofee/issues" rel="noopener">Report it on GitHub</a>.</p>
+</section>
+
+<section id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  <details>
+    <summary>How do I stop my Mac from going to sleep?</summary>
+    <p>Install Macoffee, click the coffee cup in the menu bar and turn on Keep Mac Awake. Your Mac stays awake for the time you set on the slider, from 15 minutes to 24 hours, or until you switch it off.</p>
+  </details>
+  <details>
+    <summary>Does Macoffee change my Mac's sleep settings?</summary>
+    <p>No. Macoffee uses macOS power assertions, the same mechanism as the built-in caffeinate command. Nothing in System Settings is changed, so switching off, quitting or a crash all return your Mac to its normal sleep behaviour.</p>
+  </details>
+  <details>
+    <summary>Can Macoffee keep my VPN connection from timing out?</summary>
+    <p>Yes. Turn on Keep VPN alive and enter a URL or address inside the VPN. While Macoffee is switched on it pings the host and sends an HTTP GET request at the interval you choose, from every 10 seconds to every hour.</p>
+  </details>
+  <details>
+    <summary>Does Macoffee keep a MacBook awake with the lid closed?</summary>
+    <p>No. macOS puts a MacBook to sleep when the lid closes, unless it is on power with an external display connected, and does not let apps override that.</p>
+  </details>
+  <details>
+    <summary>Is Macoffee free?</summary>
+    <p>Yes. Macoffee is free and open source under the MIT license. It has no ads, no account and no tracking.</p>
+  </details>
+  <details>
+    <summary>Which Macs does Macoffee run on?</summary>
+    <p>Any Mac with macOS 12 Monterey or later. The download is a universal app for both Apple silicon and Intel Macs.</p>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>Macoffee is free software under the MIT license. © 2026 Alex Benedek ·
+    <a href="https://github.com/alexbnk/MaCofee" rel="noopener">Source code on GitHub</a> ·
+    <a href="downloads/Macoffee.dmg" download>Download</a></p>
+</footer>
+
+</div>
+</body>
+</html>

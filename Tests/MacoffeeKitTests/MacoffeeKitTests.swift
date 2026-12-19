@@ -241,7 +241,10 @@ final class IOKitPowerBackendTests: XCTestCase {
         try process.run()
         let data = pipe.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
+        // Only this process's lines: an installed Macoffee may be running and switched on.
+        let own = "pid \(ProcessInfo.processInfo.processIdentifier)("
         return String(decoding: data, as: UTF8.self)
+            .split(separator: "\n").filter { $0.contains(own) }.joined(separator: "\n")
     }
 
     func testAssertionsAppearAndDisappear() throws {
@@ -249,7 +252,6 @@ final class IOKitPowerBackendTests: XCTestCase {
         backend.setSystemAwake(true)
         backend.setDisplayAwake(true)
         var out = try assertions()
-        print(out.split(separator: "\n").filter { $0.contains("Macoffee") }.joined(separator: "\n"))
         XCTAssertTrue(out.contains("PreventUserIdleSystemSleep named: \"\(IOKitPowerBackend.systemReason)\""))
         XCTAssertTrue(out.contains("PreventSystemSleep named: \"\(IOKitPowerBackend.systemReason)\""))
         XCTAssertTrue(out.contains("PreventUserIdleDisplaySleep named: \"\(IOKitPowerBackend.displayReason)\""))
@@ -270,7 +272,7 @@ final class IOKitPowerBackendTests: XCTestCase {
 
 final class PanelViewTests: XCTestCase {
     func testPanelLaysOutAndFollowsTheController() throws {
-        let controller = AwakeController(settings: Settings(), backend: FakeBackend())
+        let controller = AwakeController(settings: Settings(), backend: FakeBackend(), prober: FakeProber())
         let panel = PanelView(controller: controller)
         XCTAssertEqual(panel.frame.width, 300)
         XCTAssertGreaterThan(panel.frame.height, 250)
@@ -286,16 +288,21 @@ final class PanelViewTests: XCTestCase {
         if let path = ProcessInfo.processInfo.environment["MACOFFEE_SNAPSHOT"] {
             panel.appearance = NSAppearance(named: .aqua)
             panel.layoutSubtreeIfNeeded()
-            let rep = try XCTUnwrap(panel.bitmapImageRepForCachingDisplay(in: panel.bounds))
+            // Rendered at 2x on white, for the README and web site.
+            let size = panel.bounds.size
+            let rep = try XCTUnwrap(NSBitmapImageRep(
+                bitmapDataPlanes: nil, pixelsWide: Int(size.width) * 2, pixelsHigh: Int(size.height) * 2,
+                bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0))
+            rep.size = size
+            let context = try XCTUnwrap(NSGraphicsContext(bitmapImageRep: rep))
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current = context
+            NSColor.white.setFill()
+            panel.bounds.fill()
+            NSGraphicsContext.restoreGraphicsState()
             panel.cacheDisplay(in: panel.bounds, to: rep)
-            let image = NSImage(size: panel.bounds.size, flipped: false) { rect in
-                NSColor.white.setFill()
-                rect.fill()
-                rep.draw(in: rect)
-                return true
-            }
-            let png = NSBitmapImageRep(data: try XCTUnwrap(image.tiffRepresentation))?.representation(using: .png, properties: [:])
-            try XCTUnwrap(png).write(to: URL(fileURLWithPath: path))
+            try XCTUnwrap(rep.representation(using: .png, properties: [:])).write(to: URL(fileURLWithPath: path))
         }
     }
 }
