@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://macoffee.example/sitemap.xml
+Sitemap: https://www.alexbnk.com/macoffee/sitemap.xml
